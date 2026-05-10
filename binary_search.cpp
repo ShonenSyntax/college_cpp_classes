@@ -38,6 +38,26 @@ int main()
 
 */
 
+/* 
+void binary_search(int arr[],int begin,int end,int key)
+{
+    if(begin>end)
+    {
+        cout << "\nElement not Found";
+        return;
+    }
+    int mid = (begin+end)/2;
+    if(arr[mid]==key)
+    {
+        cout << "\nElement found at index: " << mid;
+    }
+    else if(key<arr[mid])
+        binary_search(arr,begin,mid-1,key);
+    else 
+        binary_search(arr,mid+1,end,key);
+} 
+*/
+
 int binary_search(int arr[],int left,int right,int target)
 {
     if (left <= right)
@@ -70,4 +90,4 @@ int main()
         cout << "Index: " << result << endl;
     else
         cout << "Not found!" << endl;
-}
+} 
