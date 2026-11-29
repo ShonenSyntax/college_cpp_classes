@@ -1,4 +1,5 @@
 #include <iostream>
+#include <queue>
 using namespace std;
 
 struct Node{
@@ -37,6 +38,24 @@ void postorder(Node* root){
     cout << root->data << " ";
 }
 
+void levelorder(Node* root){
+    if(root==nullptr)
+        return;
+    queue<Node*> q;
+    q.push(root);
+    while(!q.empty()){
+        Node* curr = q.front();
+        q.pop();
+
+        cout << curr->data << " ";
+
+        if(curr->left != nullptr)
+            q.push(curr->left);
+        if(curr->right != nullptr)
+            q.push(curr->right);
+    }
+}
+
 void deleteTree(Node* root){
     if(root == nullptr)
         return;
@@ -44,6 +63,7 @@ void deleteTree(Node* root){
     deleteTree(root->right);
     delete root;
 }
+
 
 int main(){
     Node* root = new Node(10);
@@ -61,6 +81,7 @@ int main(){
     cout << endl;
     postorder(root);
     cout << endl;
+    levelorder(root);
     deleteTree(root);
 
     return 0;
