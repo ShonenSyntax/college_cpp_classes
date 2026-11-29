@@ -13,6 +13,38 @@ struct Node{
     }
 };
 
+void preorder(Node* root){
+    if(root == nullptr)
+        return;
+    cout << root->data << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void inorder(Node* root){
+    if(root == nullptr)
+        return;
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
+
+void postorder(Node* root){
+    if(root == nullptr)
+        return;
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->data << " ";
+}
+
+void deleteTree(Node* root){
+    if(root == nullptr)
+        return;
+    deleteTree(root->left);
+    deleteTree(root->right);
+    delete root;
+}
+
 int main(){
     Node* root = new Node(10);
 
@@ -21,7 +53,15 @@ int main(){
 
     root->left->left = new Node(40);
 
-    cout << root->left->left->data;
+    cout << root->left->left->data << endl;
+
+    preorder(root);
+    cout << endl;
+    inorder(root);
+    cout << endl;
+    postorder(root);
+    cout << endl;
+    deleteTree(root);
 
     return 0;
 }
