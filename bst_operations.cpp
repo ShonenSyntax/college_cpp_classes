@@ -46,6 +46,41 @@ bool search(Node* root,int value){
     return false;
 }
 
+Node* deleteNode(Node* root,int value){
+    if(root==nullptr)
+        return nullptr;
+
+    //Find the node
+    if(root->data < value)
+        root->right=deleteNode(root->right,value);
+    else if(root->data > value)
+        root->left=deleteNode(root->left,value);
+
+    else{
+        //Case 1 and 2: Zero or One child
+        if(root->left == nullptr){
+            Node* temp = root->right;
+            delete root;
+            return temp;
+        }
+        if(root->right == nullptr){
+            Node* temp = root->left;
+            delete root;
+            return temp;
+        }
+
+        //Case 3: 2 children
+        //using inorder successor
+        Node* temp = root->right;
+        while(temp->left != nullptr){
+            temp = temp->left;
+        }
+        root->data = temp->data;
+        root->right = deleteNode(root->right,temp->data);
+    }
+        return root;
+}
+
 int main(){
     Node* root = nullptr;
     root = insert(root,50);
@@ -61,6 +96,12 @@ int main(){
     cout << endl;
     cout << search(root,25) << endl;
     cout << search(root,80) << endl;
+    
+    root = deleteNode(root, 20);  // No children
+    root = deleteNode(root, 60);  // One child
+    root = deleteNode(root, 50);  // Two children
+
+    inorder(root);
 
     return 0;
 }
