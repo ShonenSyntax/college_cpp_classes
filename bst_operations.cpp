@@ -32,6 +32,20 @@ Node* insert(Node* root,int value){
     return root;
 }
 
+bool search(Node* root,int value){
+    if(root==nullptr)
+        return false;
+    else if(root->data==value)
+        return true;
+    else{
+        if(root->data<value)
+            return search(root->right,value);
+        else if(root->data>value)
+            return search(root->left,value);
+    }
+    return false;
+}
+
 int main(){
     Node* root = nullptr;
     root = insert(root,50);
@@ -44,6 +58,9 @@ int main(){
     root = insert(root,65);
 
     inorder(root);
+    cout << endl;
+    cout << search(root,25) << endl;
+    cout << search(root,80) << endl;
 
     return 0;
 }
